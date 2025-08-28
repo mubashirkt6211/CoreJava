@@ -1,0 +1,38 @@
+package controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import Dao.dao;
+
+@Controller
+public class controller {
+	
+	    dao d=new dao();
+
+	    @GetMapping("/")
+	    public String form(Model model) throws Exception {
+	        model.addAttribute("order", d.getorder());
+	        model.addAttribute("deliveryboy", d.getdeliveyboy());
+	        return "assign";
+	    }
+
+//	    @PostMapping("/saveAssignment")
+//	    public String save(
+//	            @RequestParam int deptId,
+//	            @RequestParam int projId,
+//	            @RequestParam String description,
+//	            @RequestParam String assignDate) throws Exception {
+//
+//	        dao.saveAssignment(deptId, projId, description, assignDate);
+//	        return "redirect:/output";
+//	    }
+//
+//	    @GetMapping("/output")
+//	    public String show(Model model) throws Exception {
+//	        model.addAttribute("assignments", dao.getAssignments());
+//	        return "output";
+//	    }
+	}
+

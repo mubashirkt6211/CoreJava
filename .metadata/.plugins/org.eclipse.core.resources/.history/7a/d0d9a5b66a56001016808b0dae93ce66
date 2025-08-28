@@ -1,0 +1,44 @@
+<%@page import="java.sql.*" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Registration</title>
+</head>
+<body>
+
+<h1>Employee Registration</h1>
+<form action="save" method="post">
+    <label for="department">Select Department:</label>
+    <select name="department" id="department">
+        <%
+            try {
+                Class.forName("com.mysql.cj.jdbc.Driver");
+                Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/telious", "root", "root");
+
+                PreparedStatement st = conn.prepareStatement("SELECT * FROM department");
+                ResultSet rs = st.executeQuery();
+
+                while (rs.next()) {
+                    int id = rs.getInt("id");
+                    String name = rs.getString("name");
+        %>
+                    <option value="<%= id %>"><%= name %></option>
+        <%
+                }
+
+                rs.close();
+                st.close();
+                conn.close();
+            } catch (Exception e) {
+                out.println("Error: " + e.getMessage());
+            }
+        %>
+    </select>
+    <br><br>
+    <input type="submit" value="Submit">
+</form>
+
+</body>
+</html>

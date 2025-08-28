@@ -1,0 +1,33 @@
+package com;
+
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/saveAssignment")
+public class SaveAssignmentServlet extends HttpServlet {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException
+    {
+        int deptId = Integer.parseInt(request.getParameter("deptId"));
+        int projId = Integer.parseInt(request.getParameter("projId"));
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/telious", "root", "root");
+            PreparedStatement ps = con.prepareStatement("INSERT INTO assignment (dept_id, proj_id) VALUES (?, ?)");
+            ps.setInt(1, deptId);
+            ps.setInt(2, projId);
+            ps.executeUpdate();
+            con.close();
+            response.sendRedirect("output.jsp");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

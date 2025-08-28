@@ -1,0 +1,47 @@
+<%@ page import="java.sql.*" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Order For Delivery Boy</title>
+</head>
+<body>
+
+<h2>Assign Order For Delivery Boy's</h2>
+
+<form action="save" method="post">
+    <%
+        Connection conn = null;
+        Statement stmt = null;
+        ResultSet rs = null;
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/telious", "root", "root");
+
+            stmt = conn.createStatement();
+            rs = stmt.executeQuery("SELECT * FROM order"); // Use backticks since "order" is a reserved keyword
+
+            while (rs.next()) {
+                int id = rs.getInt("id"); // Change column names as per your table
+                String name = rs.getString("name");
+
+                out.println("<input type='radio' name='orderId' value='" + id + "' /> Order ID: " + id + " - Name: " + name + "<br>");
+            }
+        } catch (Exception e) {
+            out.println("Error: " + e.getMessage());
+        } finally {
+            try { if (rs != null) rs.close(); } catch (Exception e) {}
+            try { if (stmt != null) stmt.close(); } catch (Exception e) {}
+            try { if (conn != null) conn.close(); } catch (Exception e) {}
+        }
+    %>
+
+    <br>
+    Delivery Boy Name: <input type="text" name="deliveryBoy"><br><br>
+    <input type="submit" value="Assign Order">
+</form>
+
+</body>
+</html>

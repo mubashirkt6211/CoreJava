@@ -1,0 +1,41 @@
+<%@ page import="java.sql.*" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Order For Delivery Boy</title>
+</head>
+<body>
+
+<h2>Assign Order For Delivery Boy's</h2>
+
+<form action="save" method="post">
+    <%
+        Connection conn = null;
+        Statement stmt = null;
+        ResultSet rs = null;
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/telious", "root", "root");
+
+            stmt = conn.createStatement();
+            rs = stmt.executeQuery("SELECT * FROM orders"); // Use backticks since "order" is a reserved keyword
+
+                while (rs.next()) {
+            %>
+                <option value="<%= rs.getInt("id") %>"><%= rs.getString("name") %></option>
+            <%
+                }
+            %>
+  
+
+
+    <br>
+    Delivery Boy Name: <input type="text" name="deliveryBoy"><br><br>
+    <input type="submit" value="Assign Order">
+</form>
+
+</body>
+</html>

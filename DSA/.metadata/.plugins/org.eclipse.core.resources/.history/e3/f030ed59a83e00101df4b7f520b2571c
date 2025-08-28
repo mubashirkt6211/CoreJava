@@ -1,0 +1,22 @@
+package LinearSearchinString;
+
+public class StringLinear {
+	
+	public static void main(String[] args) {
+		String str="mubashir";
+		char target='s';
+	}
+	
+	
+	static boolean check(String str,char target) {
+		if(str.length() == 0) {
+			return false;
+		}
+		for(int i=0;i<str.length();i++) {
+			if(i== target) {
+				return true;
+			}
+		}
+	}
+
+}

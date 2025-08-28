@@ -1,0 +1,11 @@
+package controller;
+
+import Dao.dao;
+
+public class homecontroller {
+	
+	dao d=new dao();
+	
+	public String form(Model)
+
+}

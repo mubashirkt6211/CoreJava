@@ -1,0 +1,10 @@
+package Polymorphism;
+
+public class Calculation {
+	int add(int a,int b) {
+		return a+b;
+	}
+	int sub(int c,int d) {
+		return c-d;
+	}
+}

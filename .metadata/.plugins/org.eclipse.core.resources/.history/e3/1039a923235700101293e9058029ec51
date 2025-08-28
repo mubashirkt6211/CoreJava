@@ -1,0 +1,55 @@
+<%@page import="java.sql.ResultSet"%>
+<%@page import="java.sql.PreparedStatement"%>
+<%@page import="java.sql.DriverManager"%>
+<%@page import="java.sql.Connection"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+<h1>Details</h1>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Player</th>
+<th>Country</th>
+</tr>
+
+<tr>
+
+<%
+
+Class.forName("com.mysql.cj.jdbc.Driver");
+Connection conn=DriverManager.getConnection("jdbc:mysql://localhost:3306/telious","root","root");
+PreparedStatement st = conn.prepareStatement(
+	    "SELECT c.conn_id, c.name, c.age, e.emp_id, cou.cou_id " +
+	    "FROM playerconnection c " +
+	    "JOIN employee e ON c.emp_id = e.emp_id " +
+	    "JOIN country cou ON c.cou_id = cou.cou_id"
+	);
+ResultSet rs=st.executeQuery();
+while(rs.next()){
+	%>
+	<th><%=rs.getString("name") %></th>
+	<th><%=rs.getString("age") %></th>
+	<th><%=rs.getString("emp_name") %></th>
+	<th><%=rs.getString("cou_name") %></th>
+	
+<%
+}
+%>
+
+
+</tr>
+
+</table>
+
+</body>
+</html>

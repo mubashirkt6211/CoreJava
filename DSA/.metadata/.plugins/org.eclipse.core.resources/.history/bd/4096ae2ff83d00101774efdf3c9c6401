@@ -1,0 +1,28 @@
+package LinearSearch;
+
+public class ArrayElementSearch {
+	
+	public static int LinearSearch(int [] num, int target) {
+		for(int i :num) {
+			if(i==target) {
+				return i;
+			}
+		}
+		return -1;
+	}
+	
+	public static void main(String[] args) {
+		int [] num= {10,50,-23,85,9,-34};
+		int target=85;
+		
+		int linearSearch = LinearSearch(num, target);
+		if(linearSearch>0) {
+			System.out.println("Found");
+		}else
+		{
+			System.out.println("Not Found");
+		}
+		
+	}
+
+}

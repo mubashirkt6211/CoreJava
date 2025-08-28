@@ -1,0 +1,63 @@
+<%@ page import="java.sql.*" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Order For Delivery Boy</title>
+</head>
+<body>
+
+<h2>Assign Order For Delivery Boy's</h2>
+
+<form action="save" method="post">
+    <label for="orderId">Select Order:</label>
+    <select name="orderId">
+        <%
+            Connection conn = null;
+            Statement stmt = null;
+            ResultSet rs = null;
+
+            try {
+                Class.forName("com.mysql.cj.jdbc.Driver");
+                conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/telious", "root", "root");
+
+                stmt = conn.createStatement();
+                rs = stmt.executeQuery("SELECT * FROM orders");
+
+                while (rs.next()) {
+        %>
+                    <option value="<%= rs.getInt("id") %>"><%= rs.getString("name") %></option>
+        <%
+                }
+            } catch (Exception e) {
+                out.println("Error: " + e.getMessage());
+            } finally {
+                try { if (rs != null) rs.close(); } catch (Exception e) {}
+                try { if (stmt != null) stmt.close(); } catch (Exception e) {}
+                try { if (conn != null) conn.close(); } catch (Exception e) {}
+            }
+        %>
+    </select>
+
+    <br><br>
+    
+    rs2 = stmt.executeQuery("SELECT * FROM deliveryboy");
+
+                while (rs.next()) {
+        %>
+                    <option value="<%= rs.getInt("id") %>"><%= rs.getString("name") %></option>
+        <%
+                
+                }
+        %>
+    </select>
+
+    <br><br>
+    
+  
+    <input type="submit" value="Assign Order">
+</form>
+
+</body>
+</html>
